@@ -17,3 +17,5 @@ input{border:0;border-bottom:1px solid #ddd;border-radius:0;padding:3px 0;color:
 table{min-width:0;width:100%}th,td{font-size:9pt;padding:8px 6px;border-bottom:1px solid #ddd}td input{border:0;padding:2px;font-size:9pt}.nm{min-width:0;width:100%}.pr{min-width:0;width:100%}.qty{width:40px}
 .totals{margin-top:12px}.sum{background:white;border:1px solid #dbe3f0}.sum strong{color:#111}
 }
+
+/* Print output is generated in a clean, dedicated quotation window. */
