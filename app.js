@@ -7,7 +7,7 @@ storeKeys.forEach(k=>$(k).addEventListener('input',saveStore));
 $('storeLogo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>1200000){toast('Logo tối đa 1,2 MB nhé');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{localStorage.qq_storeLogo=reader.result;$('logoPreview').src=reader.result;$('logoPreview').hidden=false;$('logoHint').hidden=true};reader.readAsDataURL(f)});
 $('removeLogo').onclick=()=>{delete localStorage.qq_storeLogo;$('logoPreview').removeAttribute('src');$('logoPreview').hidden=true;$('logoHint').hidden=false;$('storeLogo').value=''};
 loadStore();
-if(!localStorage.qq_storeLogo){fetch('./kiz-pc-logo.webp').then(r=>{if(!r.ok)throw new Error('logo unavailable');return r.blob()}).then(blob=>{const rd=new FileReader();rd.onload=()=>{localStorage.qq_storeLogo=rd.result;$('logoPreview').src=rd.result;$('logoPreview').hidden=false;$('logoHint').hidden=true};rd.readAsDataURL(blob)}).catch(()=>{});}
+if(localStorage.qq_storeLogoVersion!=='kizpc-logo-v1'){fetch('./kiz-pc-logo.webp').then(r=>{if(!r.ok)throw new Error('logo unavailable');return r.blob()}).then(blob=>{const rd=new FileReader();rd.onload=()=>{localStorage.qq_storeLogo=rd.result;localStorage.qq_storeLogoVersion='kizpc-logo-v1';$('logoPreview').src=rd.result;$('logoPreview').hidden=false;$('logoHint').hidden=true};rd.readAsDataURL(blob)}).catch(()=>{});}
 
 function printQuote(){
  const q=get();
